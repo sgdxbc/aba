@@ -1,0 +1,30 @@
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 1, "predicted_answer": "277", "ground_truth_answer": 277, "latency_seconds": 10.70613612420857}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 2, "predicted_answer": "56", "ground_truth_answer": 62, "latency_seconds": 41.5404084995389}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 3, "predicted_answer": "79", "ground_truth_answer": 79, "latency_seconds": 6.474715126678348}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 4, "predicted_answer": "73", "ground_truth_answer": 70, "latency_seconds": 21.68602824769914}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 5, "predicted_answer": "65", "ground_truth_answer": 65, "latency_seconds": 8.141084499657154}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 6, "predicted_answer": "441", "ground_truth_answer": 441, "latency_seconds": 6.792000459507108}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 7, "predicted_answer": "396", "ground_truth_answer": 396, "latency_seconds": 6.707999000325799}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 8, "predicted_answer": "244", "ground_truth_answer": 244, "latency_seconds": 26.500086084008217}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 9, "predicted_answer": "3", "ground_truth_answer": 29, "latency_seconds": 82.21814437396824}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 10, "predicted_answer": "79", "ground_truth_answer": 156, "latency_seconds": 24.6835151668638}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 11, "predicted_answer": "752", "ground_truth_answer": 896, "latency_seconds": 9.680596334859729}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 12, "predicted_answer": "47", "ground_truth_answer": 161, "latency_seconds": 9.502816999331117}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 13, "predicted_answer": "\boxed{39", "ground_truth_answer": 39, "latency_seconds": 149.5468894597143}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 14, "predicted_answer": "61", "ground_truth_answer": 681, "latency_seconds": 23.773185210302472}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 15, "predicted_answer": "0", "ground_truth_answer": 83, "latency_seconds": 5.6925524193793535}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 16, "predicted_answer": "178", "ground_truth_answer": 178, "latency_seconds": 4.410437831655145}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 17, "predicted_answer": "Let the vertices on the bottom be $v_0,v_1,\\dots,v_{10", "ground_truth_answer": 243, "latency_seconds": 11.999628376215696}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 18, "predicted_answer": "1", "ground_truth_answer": 503, "latency_seconds": 18.137177623808384}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 19, "predicted_answer": "271", "ground_truth_answer": 279, "latency_seconds": 23.181226663291454}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 20, "predicted_answer": "190", "ground_truth_answer": 190, "latency_seconds": 12.877087540924549}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 21, "predicted_answer": "50", "ground_truth_answer": 50, "latency_seconds": 13.606606042012572}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 22, "predicted_answer": "227", "ground_truth_answer": 754, "latency_seconds": 8.063139293342829}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 23, "predicted_answer": "250", "ground_truth_answer": 245, "latency_seconds": 113.99926358275115}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 24, "predicted_answer": "669", "ground_truth_answer": 669, "latency_seconds": 16.77665620855987}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 25, "predicted_answer": "850", "ground_truth_answer": 850, "latency_seconds": 9.537306206300855}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 26, "predicted_answer": "91", "ground_truth_answer": 132, "latency_seconds": 24.89409095980227}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 27, "predicted_answer": "85", "ground_truth_answer": 223, "latency_seconds": 42.69057833403349}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 28, "predicted_answer": "Let \\(|S|=n\\). We will show that the number of cousins of any finite set \\(S\\) of size \\(n\\) is at most \\(n+1\\), and this bound is attained when \\(S\\) is a block of consecutive integers.\n\nSuppose\n\\[\nS=\\{a,a+1,\\dots,a+n-1\\", "ground_truth_answer": 107, "latency_seconds": 33.386179499328136}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 29, "predicted_answer": "4", "ground_truth_answer": 157, "latency_seconds": 194.26213162392378}
+{"model": "gpt-5.4-mini", "num_agents": 10, "problem_idx": 30, "predicted_answer": "546", "ground_truth_answer": 393, "latency_seconds": 25.13292078860104}

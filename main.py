@@ -2,10 +2,13 @@ from collections import defaultdict
 from os import environ
 import asyncio
 from typing import Optional
+import json
+import time
 
 from dotenv import load_dotenv
 from openai import AsyncOpenAI
 from pydantic import BaseModel
+from datasets import load_dataset
 
 load_dotenv()
 
@@ -16,6 +19,9 @@ client = AsyncOpenAI(api_key=environ.get("CLOUDFLARE_API_TOKEN"), base_url=gatew
 class RoundResponse(BaseModel):
     proposal: Optional[str]
     vote: Optional[int]
+
+
+model = "gpt-5.4-mini"
 
 
 class Agent:
@@ -32,16 +38,22 @@ class Agent:
         last_proposal = None
         while True:
             print(f"* Agent {self.index} starting round {round}")
-            response = await client.responses.parse(
-                model="gpt-5.4-mini",
-                instructions=instructions,
-                input=history,
-                text_format=RoundResponse,
-            )
-            output = response.output_parsed
-            assert (
-                output.proposal or output.vote is not None
-            ), "Either proposal or vote must be provided"
+
+            num_retries = 3
+            while True:
+                response = await client.responses.parse(
+                    model=model,
+                    instructions=instructions,
+                    input=history,
+                    text_format=RoundResponse,
+                )
+                output = response.output_parsed
+                if output.proposal or output.vote is not None:
+                    break
+                num_retries -= 1
+                assert (
+                    num_retries
+                ), "Agent failed to produce a valid proposal or vote after multiple attempts"
             if output.proposal:
                 print(f"* Round {round} Agent {self.index} proposed: {output.proposal}")
             if output.vote is not None:
@@ -102,12 +114,13 @@ class Fabric:
                     round_proposals = {}
 
 
-async def main():
-    input = r"""Who are you?"""
-    num_faulty_agents = 3
+num_faulty_agents = 3
 
+
+async def solve(input):
     fabric = Fabric(num_faulty_agents)
     agent_tasks = []
+    output = [None]
     async with asyncio.TaskGroup() as tg:
         for i in range(3 * num_faulty_agents + 1):
             agent = Agent(i, input, fabric.responses)
@@ -116,12 +129,58 @@ async def main():
 
         async def fabric_task():
             print(f"Input: {input}")
-            output = await fabric.run()
-            print(f"Output: {output}")
+            output[0] = await fabric.run()
+            print(f"Output: {output[0]}")
             for task in agent_tasks:
                 task.cancel()
 
         tg.create_task(fabric_task())
+    return output[0]
+
+
+async def main():
+    ds = load_dataset("MathArena/aime_2026")
+    for example in ds["train"]:
+        print(f"Solving problem {example['problem_idx']}")
+        if example["problem_idx"] <= 8:
+            continue
+        problem = example["problem"]
+        input = rf"""Solve the following math problem step by step. Put your answer inside \boxed{{}}.
+
+{problem}
+
+Remember to put your answer inside \boxed{{}}."""
+
+        start = time.monotonic()
+        output = await solve(input)
+        latency = time.monotonic() - start
+        print(f"Latency: {latency:.2f} seconds")
+
+        try:
+            output_answer = output.split("\\boxed{")[-1].split("}")[0]
+            print(
+                f"Predicted answer: {output_answer} | Ground truth answer: {example['answer']}"
+            )
+        except IndexError:
+            print("Failed to extract answer from output.")
+            output_answer = None
+
+        with open("aime_results.jsonl", "a") as f:
+            json.dump(
+                {
+                    "model": model,
+                    "num_agents": 3 * num_faulty_agents + 1,
+                    "problem_idx": example["problem_idx"],
+                    # "problem": problem,
+                    "predicted_answer": output_answer,
+                    "ground_truth_answer": example["answer"],
+                    "latency_seconds": latency,
+                },
+                f,
+            )
+            f.write("\n")
+
+        print()
 
 
 asyncio.run(main())
